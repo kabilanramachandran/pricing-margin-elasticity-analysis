@@ -43,28 +43,28 @@ def write_outputs(metrics: dict, summary: pd.DataFrame, notes: list) -> None:
 def analyse_pricing_margin_elasticity_analysis():
     df = load_data()
 
-    df["kpi"] = df["volume_change_pct"] / df["price_change_pct"] * 1
+    df["price_elasticity"] = df["volume_change_pct"] / df["price_change_pct"] * 1
     if "revenue_aed" in df.columns:
-        df["secondary_ratio"] = df["revenue_aed"] / df["price_change_pct"] * 100
-    df = df.sort_values("kpi", ascending=False)
+        df["revenue_per_price_point_aed_m"] = df["revenue_aed"] / df["price_change_pct"] / 1000000
+    df = df.sort_values("price_elasticity", ascending=False)
     weighted = df["volume_change_pct"].sum() / df["price_change_pct"].sum() * 1
     best, worst = df.iloc[0], df.iloc[-1]
     metrics = {
         "Segments compared": int(len(df)),
-        "Weighted-average KPI": round(float(weighted), 4),
+        "Weighted-average Price elasticity": round(float(weighted), 4),
         "Best segment": str(best["category"]),
-        "Best KPI": round(float(best["kpi"]), 4),
+        "Highest Price elasticity": round(float(best["price_elasticity"]), 4),
         "Weakest segment": str(worst["category"]),
-        "Weakest KPI": round(float(worst["kpi"]), 4),
-        "Best-to-weakest gap": round(float(best["kpi"] - worst["kpi"]), 4),
-        "Segments above weighted average": int((df["kpi"] > weighted).sum()),
+        "Lowest Price elasticity": round(float(worst["price_elasticity"]), 4),
+        "Price elasticity range": round(float(best["price_elasticity"] - worst["price_elasticity"]), 4),
+        "Segments above weighted average": int((df["price_elasticity"] > weighted).sum()),
         "Total volume_change_pct": round(float(df["volume_change_pct"].sum()), 2),
         "Total price_change_pct": round(float(df["price_change_pct"].sum()), 2),
     }
-    cols = ["category", "volume_change_pct", "price_change_pct", "kpi"] + (["secondary_ratio"] if "secondary_ratio" in df.columns else [])
+    cols = ["category", "volume_change_pct", "price_change_pct", "price_elasticity"] + (["revenue_per_price_point_aed_m"] if "revenue_per_price_point_aed_m" in df.columns else [])
     summary = df[cols].round(4)
     notes = [
-        f"{best['category']} leads at {best['kpi']:.2f} vs a weighted average of {weighted:.2f}; {worst['category']} trails at {worst['kpi']:.2f}.",
+        f"{best['category']} leads at {best['price_elasticity']:.2f} vs a weighted average of {weighted:.2f}; {worst['category']} trails at {worst['price_elasticity']:.2f}.",
         "Weighted average (totals ratio) is used instead of a simple mean so large segments carry their proper weight.",
         "Next step in practice: split the gap into price/rate, volume/mix and cost effects before setting targets.",
     ]

@@ -6,12 +6,12 @@
 ## Headline metrics
 
 - **Segments compared:** 7
-- **Weighted-average KPI:** 1.1436
+- **Weighted-average Price elasticity:** 1.1436
 - **Best segment:** Category 3
-- **Best KPI:** 1.7307
+- **Highest Price elasticity:** 1.7307
 - **Weakest segment:** Category 7
-- **Weakest KPI:** 0.5608
-- **Best-to-weakest gap:** 1.17
+- **Lowest Price elasticity:** 0.5608
+- **Price elasticity range:** 1.17
 - **Segments above weighted average:** 4
 - **Total volume_change_pct:** 170.36
 - **Total price_change_pct:** 148.97

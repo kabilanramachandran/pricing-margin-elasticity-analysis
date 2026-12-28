@@ -5,8 +5,10 @@
 By **Kabilan Ramachandran** — FP&A Analyst / Senior Accountant · MSc Business Analysis · CIMA in progress (Management Case Study level) · 7+ years UAE & Sri Lanka finance
 Category: FP&A & Forecasting · Tools: Python, pandas
 
+> Start with the visual, then dive into the method.
+
 ![Pricing & Margin Elasticity Analysis — dashboard summary from sample data](outputs/dashboard.png)
-*Dashboard computed from this project's synthetic sample data by running the code — KPI cards, chart and detail view. Not real company results.*
+*Visual summary from synthetic sample data, computed by the project code.*
 
 ![Pricing & Margin Elasticity Analysis — chart from sample data](outputs/chart.png)
 *Chart computed from this project's synthetic sample data by running the code — not real company results.*
